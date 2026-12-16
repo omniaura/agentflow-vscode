@@ -144,11 +144,14 @@
     "@types/node": "^24.5.2",
     "@types/vscode": "^1.93.0",
     "@vscode/test-electron": "2.5.2",
-    "@vscode/vsce": "^3.6.2",
-    "esbuild": "^0.27.4",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
     "typescript": "^5.9.2"
   },
+  "overrides": {
+    "minimatch": "11.0.13"
+  },
   "dependencies": {
-    "vscode-languageclient": "^9.0.1"
+    "vscode-languageclient": "^12.0.0"
   }
 }
