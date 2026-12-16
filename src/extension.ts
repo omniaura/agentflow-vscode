@@ -26,7 +26,7 @@ const INSTALL_HINT = 'Install AgentFlow with: go install github.com/omniaura/age
 const LINT_DEBOUNCE_MS = 300
 
 let client: LanguageClient | undefined
-let outputChannel: vscode.OutputChannel | undefined
+let outputChannel: vscode.LogOutputChannel | undefined
 let diagnosticCollection: vscode.DiagnosticCollection | undefined
 // af is how the language server runs: `af` or `go tool af`, launched in
 // afCwd, the module that pins af as a tool.
@@ -47,7 +47,7 @@ type AgentFlowDiagnostic = {
 }
 
 export async function activate(context: vscode.ExtensionContext): Promise<void> {
-  outputChannel = vscode.window.createOutputChannel('AgentFlow Language Server')
+  outputChannel = vscode.window.createOutputChannel('AgentFlow Language Server', { log: true })
   diagnosticCollection = vscode.languages.createDiagnosticCollection('agentflow-lint')
   context.subscriptions.push(outputChannel, diagnosticCollection, { dispose: () => disableLegacy() })
 
